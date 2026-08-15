@@ -1,0 +1,240 @@
+---
+const groups = [
+	{
+		title: 'AI & LLM Engineering',
+		items: [
+			'Prompt engineering & versioning',
+			'Tool / function-calling design',
+			'Multi-step agent orchestration',
+			'Model Context Protocol (MCP)',
+			'Evaluation & guardrails',
+			'RAG patterns',
+			'OpenAI / Gemini / Anthropic APIs',
+		],
+	},
+	{
+		title: 'Backend',
+		items: [
+			'NestJS',
+			'Node.js',
+			'Express.js',
+			'REST API design',
+			'Microservices',
+			'Event-driven processing',
+			'WebSocket streaming',
+			'Multi-tenant architecture',
+		],
+	},
+	{
+		title: 'Client Applications',
+		items: [
+			'React.js',
+			'Next.js',
+			'React Native',
+			'Electron (macOS)',
+			'Tailwind CSS',
+			'Offline-resilient state',
+		],
+	},
+	{
+		title: 'Languages',
+		items: ['Python', 'JavaScript (ES6+)', 'TypeScript', 'C++', 'SQL', 'HTML5', 'CSS3'],
+	},
+	{
+		title: 'Data & Infrastructure',
+		items: [
+			'MongoDB',
+			'Redis',
+			'AWS S3',
+			'Cloudflare R2',
+			'Docker',
+			'Coolify',
+			'Cloudinary',
+			'Contentstack',
+		],
+	},
+	{
+		title: 'Delivery & Integrations',
+		items: [
+			'GitHub Actions CI/CD',
+			'Swagger / OpenAPI',
+			'PostHog analytics',
+			'Razorpay',
+			'SSO / OAuth',
+			'SendGrid',
+			'Speech-to-text (Soniox)',
+		],
+	},
+];
+
+const achievements = [
+	{
+		place: 'Top Finalist',
+		event: 'Mumbai Hacks Summer 2024',
+		note: 'Built “Paradox,” an AI project, at a Guinness World Record hackathon with 2,000+ participants.',
+	},
+	{
+		place: 'Finalist',
+		event: 'Mumbai Hacks Summer 2023',
+		note: 'Built “Doctalyzer,” a generative AI document analysis solution.',
+	},
+	{
+		place: 'Certified',
+		event: 'Google Cloud Ready Facilitator',
+		note: 'Cloud computing certification with hands-on labs.',
+	},
+	{
+		place: 'Competed',
+		event: 'Flipkart Grind 2.0 & e-Yantra',
+		note: 'Plus the e-Yantra Innovation Challenge and Mumbai Hacks Winter 2023.',
+	},
+];
+---
+
+<section class="section skills" id="skills">
+	<div class="container">
+		<div class="head" data-reveal>
+			<p class="section-label">Toolkit</p>
+			<h2 class="section-title">What I work with</h2>
+			<p class="section-intro">
+				The stack I reach for across services, clients, and the AI layer in between.
+			</p>
+		</div>
+
+		<ul class="groups">
+			{
+				groups.map((group, i) => (
+					<li class="card group" data-reveal style={`--reveal-delay: ${(i % 3) * 0.08}s`}>
+						<h3>{group.title}</h3>
+						<ul class="chips">
+							{group.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="achievements">
+			<h3 class="ach-title" data-reveal>Achievements</h3>
+			<ul class="ach-list">
+				{
+					achievements.map((item, i) => (
+						<li data-reveal style={`--reveal-delay: ${(i % 4) * 0.07}s`}>
+							<span class="place">{item.place}</span>
+							<span class="event">{item.event}</span>
+							<span class="note">{item.note}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.skills {
+		border-top: 1px solid var(--border);
+	}
+
+	.head {
+		margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+	}
+
+	.groups {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+		gap: 1rem;
+	}
+
+	.group {
+		padding: 1.4rem 1.5rem;
+	}
+
+	.group h3 {
+		margin: 0 0 1rem;
+		padding-bottom: 0.8rem;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.chips li {
+		padding: 0.34rem 0.7rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		font-size: 0.8rem;
+		line-height: 1.3;
+		color: var(--text-soft);
+		background: rgba(255, 255, 255, 0.025);
+	}
+
+	.achievements {
+		margin-top: clamp(3rem, 7vh, 4.5rem);
+	}
+
+	.ach-title {
+		margin: 0 0 1.4rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.ach-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1.5rem 2rem;
+	}
+
+	.ach-list li {
+		display: grid;
+		gap: 0.3rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.place {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		background: linear-gradient(100deg, var(--warm), var(--cool));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.event {
+		font-size: 0.98rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	.note {
+		font-size: 0.85rem;
+		line-height: 1.55;
+		color: var(--text-dim);
+		text-wrap: pretty;
+	}
+</style>

@@ -1,0 +1,191 @@
+---
+const year = new Date().getFullYear();
+
+const channels = [
+	{ label: 'Email', value: 'chetandivekar6@gmail.com', href: 'mailto:chetandivekar6@gmail.com' },
+	{ label: 'GitHub', value: 'github.com/chetandivekar', href: 'https://github.com/chetandivekar' },
+	{
+		label: 'LinkedIn',
+		value: 'linkedin.com/in/chetan-divekar',
+		href: 'https://www.linkedin.com/in/chetan-divekar/',
+	},
+];
+---
+
+<section class="section contact" id="contact">
+	<div class="container">
+		<div class="panel" data-reveal>
+			<div class="glow" aria-hidden="true"></div>
+
+			<p class="section-label">Contact</p>
+			<h2 class="contact-title">
+				Let&rsquo;s build something <span class="accent-text">worth shipping</span>
+			</h2>
+			<p class="section-intro">
+				I&rsquo;m open to roles and collaborations across backend, AI engineering, and developer
+				tooling. The fastest way to reach me is email.
+			</p>
+
+			<a class="primary" href="mailto:chetandivekar6@gmail.com">chetandivekar6@gmail.com</a>
+
+			<ul class="channels">
+				{
+					channels.map((channel) => (
+						<li>
+							<span class="label">{channel.label}</span>
+							<a
+								href={channel.href}
+								target={channel.href.startsWith('http') ? '_blank' : undefined}
+								rel={channel.href.startsWith('http') ? 'noopener' : undefined}
+							>
+								{channel.value}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<footer class="foot">
+			<p>&copy; {year} Chetan Divekar</p>
+			<p>Full Stack &amp; AI Engineer &middot; Mumbai, India</p>
+		</footer>
+	</div>
+</section>
+
+<style>
+	.contact {
+		border-top: 1px solid var(--border);
+	}
+
+	.panel {
+		position: relative;
+		overflow: hidden;
+		padding: clamp(2.25rem, 6vw, 4rem);
+		border: 1px solid var(--border);
+		border-radius: clamp(20px, 3vw, 28px);
+		background: linear-gradient(180deg, var(--surface-2), var(--surface));
+		text-align: center;
+	}
+
+	.glow {
+		position: absolute;
+		inset: -40% 0 auto;
+		height: 90%;
+		pointer-events: none;
+		background:
+			radial-gradient(ellipse 42% 60% at 22% 60%, rgba(249, 115, 22, 0.22), transparent 70%),
+			radial-gradient(ellipse 42% 60% at 78% 55%, rgba(34, 211, 238, 0.18), transparent 70%);
+	}
+
+	.panel > *:not(.glow) {
+		position: relative;
+	}
+
+	.panel .section-label {
+		justify-content: center;
+	}
+
+	.contact-title {
+		margin: 0 0 1rem;
+		font-size: clamp(1.9rem, 5vw, 3.4rem);
+		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+
+	.panel .section-intro {
+		margin-inline: auto;
+	}
+
+	.primary {
+		display: inline-block;
+		margin-top: 2rem;
+		padding: 0.95rem 2.2rem;
+		border-radius: 999px;
+		background: #fff;
+		color: #0a0a0a;
+		font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+		font-weight: 600;
+		text-decoration: none;
+		box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+		transition:
+			transform 0.18s var(--ease),
+			background-color 0.18s var(--ease);
+	}
+
+	.primary:hover {
+		transform: translateY(-2px);
+		background: #efefef;
+	}
+
+	.channels {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+		gap: 1.25rem;
+		margin: 2.75rem 0 0;
+		padding: 1.75rem 0 0;
+		border-top: 1px solid var(--border);
+		list-style: none;
+		text-align: left;
+	}
+
+	.channels li {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.label {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.channels a {
+		font-size: 0.92rem;
+		color: var(--text-soft);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		justify-self: start;
+		transition:
+			color 0.18s var(--ease),
+			border-color 0.18s var(--ease);
+	}
+
+	.channels a:hover {
+		color: var(--text);
+		border-bottom-color: var(--border-strong);
+	}
+
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		margin-top: 2.5rem;
+	}
+
+	.foot p {
+		margin: 0;
+		font-size: 0.82rem;
+		color: var(--text-dim);
+	}
+
+	@media (max-width: 560px) {
+		.channels {
+			text-align: center;
+		}
+
+		.channels a {
+			justify-self: center;
+		}
+
+		.foot {
+			justify-content: center;
+			text-align: center;
+		}
+	}
+</style>

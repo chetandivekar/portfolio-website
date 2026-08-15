@@ -1,0 +1,198 @@
+---
+const links = [
+	{ label: 'About', href: '#about', section: true },
+	{ label: 'Experience', href: '#experience', section: true },
+	{ label: 'Work', href: '#work', section: true },
+	{ label: 'Skills', href: '#skills', section: true },
+	{ label: 'GitHub', href: 'https://github.com/chetandivekar', external: true },
+];
+---
+
+<div class="header-sentinel" data-header-sentinel aria-hidden="true"></div>
+
+<header class="site-header" data-header>
+	<div class="inner">
+		<a class="wordmark" href="#top">div.chetan</a>
+
+		<nav aria-label="Primary">
+			<ul>
+				{
+					links.map((link) => (
+						<li class={link.section ? 'nav-section' : ''}>
+							<a
+								href={link.href}
+								target={link.external ? '_blank' : undefined}
+								rel={link.external ? 'noopener' : undefined}
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+				<li><a class="nav-cta" href="#contact">Contact</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<script is:inline>
+	{
+		/* this script is hoisted above the markup, so wait for the header to exist */
+		const init = () => {
+			const header = document.querySelector('[data-header]');
+			const sentinel = document.querySelector('[data-header-sentinel]');
+			if (!header) return;
+
+			const sync = (stuck) => header.classList.toggle('is-stuck', stuck);
+
+			/* primary: the sentinel leaving the viewport costs no work while scrolling */
+			if (sentinel && 'IntersectionObserver' in window) {
+				new IntersectionObserver(([entry]) => sync(!entry.isIntersecting), {
+					threshold: 0,
+				}).observe(sentinel);
+			}
+
+			/* fallback for browsers where the observer never reports */
+			let ticking = false;
+			sync(window.scrollY > 24);
+
+			window.addEventListener(
+				'scroll',
+				() => {
+					if (ticking) return;
+					ticking = true;
+					window.requestAnimationFrame(() => {
+						sync(window.scrollY > 24);
+						ticking = false;
+					});
+				},
+				{ passive: true }
+			);
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', init, { once: true });
+		} else {
+			init();
+		}
+	}
+</script>
+
+<style>
+	/* sits at the very top of the document; once it scrolls out, the header turns to glass */
+	.header-sentinel {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1px;
+		height: 28px;
+		pointer-events: none;
+	}
+
+	/* the bar floats inside this shell, so the gap is even on every side */
+	.site-header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 100;
+		padding: clamp(0.7rem, 1.8vh, 1.15rem) clamp(0.9rem, 2.5vw, 1.75rem);
+	}
+
+	.inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding: 0.4rem 0.45rem 0.4rem 1.1rem;
+		border: 1px solid transparent;
+		border-radius: 999px;
+		transition:
+			background-color 0.35s var(--ease),
+			backdrop-filter 0.35s var(--ease),
+			border-color 0.35s var(--ease),
+			box-shadow 0.35s var(--ease);
+	}
+
+	.site-header.is-stuck .inner {
+		background: rgba(9, 9, 11, 0.62);
+		backdrop-filter: blur(18px) saturate(150%);
+		-webkit-backdrop-filter: blur(18px) saturate(150%);
+		border-color: var(--border-strong);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+	}
+
+	.wordmark {
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		color: #fff;
+		text-decoration: none;
+		text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+		white-space: nowrap;
+	}
+
+	nav ul {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 2.4vw, 1.75rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	nav a {
+		font-size: 0.82rem;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+		color: rgba(255, 255, 255, 0.78);
+		text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+		transition:
+			color 0.18s var(--ease),
+			border-color 0.18s var(--ease),
+			background-color 0.18s var(--ease);
+	}
+
+	/* the underline affordance is for the plain links only — it must not
+	   reach the pill, whose bottom border completes its outline */
+	nav a:not(.nav-cta) {
+		border-bottom: 1px solid transparent;
+	}
+
+	nav a:not(.nav-cta):hover {
+		color: #fff;
+		border-bottom-color: rgba(255, 255, 255, 0.7);
+	}
+
+	.nav-cta {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.38rem 0.95rem;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.08);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: #fff;
+		white-space: nowrap;
+	}
+
+	.nav-cta:hover {
+		border-color: rgba(255, 255, 255, 0.65);
+		background: rgba(255, 255, 255, 0.16);
+	}
+
+	@media (max-width: 820px) {
+		.nav-section {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-header {
+			transition: none;
+		}
+	}
+</style>

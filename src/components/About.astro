@@ -1,0 +1,173 @@
+---
+const pillars = [
+	{
+		title: 'Agentic AI & LLM systems',
+		body: 'Prompt design and versioning, tool/function calling, multi-step orchestration, MCP tooling, structured output validation, and guardrails that keep generation reliable at scale.',
+	},
+	{
+		title: 'Backend & architecture',
+		body: 'NestJS and Node.js services, REST and event-driven design, WebSocket streaming, multi-tenant isolation, Redis caching, and the query work that holds under real load.',
+	},
+	{
+		title: 'Client applications',
+		body: 'React and Next.js on the web, Electron on macOS desktop - including offline-resilient local state and the security architecture behind third-party streaming credentials.',
+	},
+];
+---
+
+<section class="section about" id="about">
+	<div class="container">
+		<div class="about-grid">
+			<div class="about-lead" data-reveal>
+				<p class="section-label">About</p>
+				<h2 class="section-title">
+					I ship software <span class="accent-text">end to end</span> - design through
+					production.
+				</h2>
+				<p class="section-intro">
+					I&rsquo;m a full stack engineer with three years building automation systems, client
+					applications, and LLM-powered product features. I work across Node.js/TypeScript and
+					Python services, React/Next.js and Electron clients, and agentic AI built on prompt
+					engineering, tool calling, and multi-step orchestration.
+				</p>
+				<p class="section-intro">
+					I own tooling from requirements gathering with cross-functional teams through CI/CD
+					deployment, instrumentation, and post-launch iteration - with a strong grounding in data
+					structures, algorithms, object-oriented design, and distributed systems.
+				</p>
+
+				<dl class="facts">
+					<div>
+						<dt>Based in</dt>
+						<dd>Mumbai, India</dd>
+					</div>
+					<div>
+						<dt>Education</dt>
+						<dd>B.E. Computer Science, University of Mumbai &middot; CGPA 8.51/10</dd>
+					</div>
+					<div>
+						<dt>Currently</dt>
+						<dd>Associate Application Engineer at Surfboard Ventures</dd>
+					</div>
+				</dl>
+			</div>
+
+			<ul class="pillars">
+				{
+					pillars.map((pillar, i) => (
+						<li class="card pillar" data-reveal style={`--reveal-delay: ${i * 0.09}s`}>
+							<h3>{pillar.title}</h3>
+							<p>{pillar.body}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about {
+		border-top: 1px solid var(--border);
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1.05fr 0.95fr;
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.about-lead .section-intro + .section-intro {
+		margin-top: 1rem;
+	}
+
+	.facts {
+		margin: 2rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.9rem;
+	}
+
+	.facts div {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		gap: 1rem;
+		padding-bottom: 0.9rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.facts div:last-child {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	.facts dt {
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--text-soft);
+	}
+
+	.pillars {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.pillar {
+		padding: 1.5rem 1.6rem;
+		overflow: hidden;
+	}
+
+	.pillar::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 2px;
+		background: linear-gradient(180deg, var(--warm), var(--cool));
+		opacity: 0.55;
+		transition: opacity 0.3s var(--ease);
+	}
+
+	.pillar:hover::before {
+		opacity: 1;
+	}
+
+	.pillar h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.05rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	.pillar p {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.65;
+		color: var(--text-soft);
+		text-wrap: pretty;
+	}
+
+	@media (max-width: 900px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.facts div {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+	}
+</style>

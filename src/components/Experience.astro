@@ -1,0 +1,266 @@
+---
+const roles = [
+	{
+		company: 'Surfboard Ventures',
+		title: 'Associate Application Engineer',
+		period: 'September 2023 - Present',
+		location: 'Mumbai, India',
+		current: true,
+		points: [
+			'Core engineer on <strong>Lungoor Voice</strong>, a macOS dictation and AI text-polishing app (Electron / Node.js), owning the backend services and client integration behind real-time streaming speech-to-text and LLM text transformation.',
+			'Designed the security architecture for third-party streaming speech-to-text - single-use, short-lived tokens with session duration caps - so provider credentials never ship to end-user machines.',
+			'Built the LLM transformation pipeline that rewrites raw dictation across multiple writing styles: prompt versioning, structured output parsing, code-mixed (Hinglish) input, and graceful fallback on model failure.',
+			'Instrumented the product with event analytics and built internal dashboards querying the analytics platform through MCP-based tooling, replacing manual CSV exports with live activation, retention, and funnel reporting.',
+			'Architected a multi-tenant learning platform on NestJS with role-based authorization and tenant data isolation, then <strong>scaled it to 16,000+ concurrent users</strong> during a large-scale hackathon via query optimization, Redis caching, and CDN work.',
+			'Built an AI-driven roadmap generator with adaptive quizzes that cut content creation time by 85%, and automated certificate delivery for 1,000+ students at a 99.9% success rate.',
+		],
+		stack: ['Electron', 'Node.js', 'NestJS', 'Redis', 'MCP', 'Razorpay'],
+	},
+	{
+		company: 'Contentstack',
+		title: 'Consultant - Engineer I',
+		period: 'January 2025 - May 2025',
+		location: 'Mumbai, India',
+		current: false,
+		points: [
+			'Owned certificate generation and versioning for Academy 2.0 from concept to production, automating distribution for 1,000+ partners and removing a manual processing bottleneck.',
+			'Built CMS-to-database automation pipelines that improved data integrity and reduced operational overhead across multiple product teams.',
+			'Integrated SSO authentication (Channeltivity) for secure cross-platform access, defining requirements with security and product teams.',
+			'Developed an admin dashboard with granular role-based access control for users, courses, and certificate workflows, plus CSV/Excel analytics exports.',
+		],
+		stack: ['Contentstack CMS', 'Node.js', 'SSO / OAuth', 'RBAC'],
+	},
+];
+---
+
+<section class="section experience" id="experience">
+	<div class="container">
+		<div class="head" data-reveal>
+			<p class="section-label">Experience</p>
+			<h2 class="section-title">Where I&rsquo;ve been building</h2>
+			<p class="section-intro">
+				Three years of shipping production systems - from desktop clients and payment flows to
+				multi-tenant platforms and LLM pipelines.
+			</p>
+		</div>
+
+		<ol class="timeline">
+			{
+				roles.map((role, i) => (
+					<li class="entry" data-reveal style={`--reveal-delay: ${i * 0.1}s`}>
+						<div class="marker" aria-hidden="true">
+							<span class={role.current ? 'dot is-current' : 'dot'} />
+						</div>
+
+						<div class="card entry-card">
+							<div class="entry-head">
+								<div>
+									<h3>{role.title}</h3>
+									<p class="company">
+										{role.company} <span class="sep">&middot;</span> {role.location}
+									</p>
+								</div>
+								<p class="period">
+									{role.current && <span class="badge">Current</span>}
+									{role.period}
+								</p>
+							</div>
+
+							<ul class="points">
+								{role.points.map((point) => (
+									<li set:html={point} />
+								))}
+							</ul>
+
+							<ul class="stack">
+								{role.stack.map((tech) => (
+									<li>{tech}</li>
+								))}
+							</ul>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.experience {
+		border-top: 1px solid var(--border);
+	}
+
+	.head {
+		margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+	}
+
+	.timeline {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.entry {
+		display: grid;
+		grid-template-columns: 2rem 1fr;
+		gap: 0.5rem;
+	}
+
+	.marker {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		padding-top: 2rem;
+	}
+
+	.marker::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: -1.5rem;
+		width: 1px;
+		background: linear-gradient(180deg, var(--border-strong), transparent);
+	}
+
+	.entry:last-child .marker::before {
+		bottom: 0;
+	}
+
+	.dot {
+		position: relative;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--surface-2);
+		border: 1px solid var(--border-strong);
+	}
+
+	.dot.is-current {
+		background: linear-gradient(140deg, var(--warm), var(--cool));
+		border-color: transparent;
+		box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+	}
+
+	.entry-card {
+		padding: clamp(1.4rem, 3vw, 2rem);
+	}
+
+	.entry-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem 1.5rem;
+		padding-bottom: 1.1rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.entry-head h3 {
+		margin: 0 0 0.3rem;
+		font-size: clamp(1.1rem, 2vw, 1.3rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+	}
+
+	.company {
+		margin: 0;
+		font-size: 0.92rem;
+		color: var(--text-soft);
+	}
+
+	.sep {
+		color: var(--text-dim);
+		padding: 0 0.15rem;
+	}
+
+	.period {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		font-size: 0.82rem;
+		letter-spacing: 0.02em;
+		color: var(--text-dim);
+		white-space: nowrap;
+	}
+
+	.badge {
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #0a0a0a;
+		background: linear-gradient(100deg, var(--warm), var(--cool));
+	}
+
+	.points {
+		margin: 1.2rem 0 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.8rem;
+	}
+
+	.points li {
+		position: relative;
+		padding-left: 1.4rem;
+		font-size: 0.93rem;
+		line-height: 1.65;
+		color: var(--text-soft);
+		text-wrap: pretty;
+	}
+
+	.points li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.62em;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: linear-gradient(140deg, var(--warm), var(--cool));
+		opacity: 0.8;
+	}
+
+	.points :global(strong) {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 1.4rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.stack li {
+		padding: 0.32rem 0.7rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.75rem;
+		letter-spacing: 0.03em;
+		color: var(--text-dim);
+		background: rgba(255, 255, 255, 0.02);
+	}
+
+	@media (max-width: 640px) {
+		.entry {
+			grid-template-columns: 1fr;
+		}
+
+		.marker {
+			display: none;
+		}
+
+		.period {
+			white-space: normal;
+		}
+	}
+</style>

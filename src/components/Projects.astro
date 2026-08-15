@@ -1,0 +1,234 @@
+---
+const projects = [
+	{
+		name: 'Lungoor Voice',
+		kind: 'macOS desktop application',
+		featured: true,
+		summary:
+			'A macOS dictation and AI text-polishing app. I own the backend services and client integration behind real-time streaming speech-to-text and the LLM pipeline that rewrites raw dictation into polished output across multiple writing styles.',
+		highlights: [
+			'Single-use, short-lived tokens with session caps keep provider credentials off end-user machines',
+			'Structured output parsing with graceful fallback when a model call fails',
+			'Handles multilingual and code-mixed (Hinglish) input',
+		],
+		stack: ['Electron', 'Node.js', 'Soniox', 'LLM APIs'],
+	},
+	{
+		name: 'Agentic Learning Roadmap Generator',
+		kind: 'EdQuest',
+		featured: false,
+		summary:
+			'An LLM system that decomposes a learning goal into a multi-step personalized roadmap with adaptive quizzes and progressive assessments, orchestrating chained model calls with structured output validation.',
+		highlights: [
+			'Prompt templates and response schemas with retry and fallback handling',
+			'Thousands of concurrent learners at sub-second response times',
+			'Cut content creation time by 85%',
+		],
+		stack: ['NestJS', 'OpenAI API', 'Redis', 'MongoDB'],
+	},
+	{
+		name: 'Automated Certificate & Payment Platform',
+		kind: 'Backend service',
+		featured: false,
+		summary:
+			'Certificate generation, versioning, and automated distribution wired into email and payment workflows, serving 1,000+ users with version control and audit trails for compliance.',
+		highlights: [
+			'Template updates ship without service disruption',
+			'99.9% delivery success rate across 1,000+ recipients',
+		],
+		stack: ['NestJS', 'Contentstack', 'SendGrid', 'Razorpay'],
+	},
+];
+---
+
+<section class="section projects" id="work">
+	<div class="container">
+		<div class="head" data-reveal>
+			<p class="section-label">Selected work</p>
+			<h2 class="section-title">Things I&rsquo;ve <span class="accent-text">built</span></h2>
+			<p class="section-intro">
+				Production systems where I owned the architecture, the tricky parts, and the follow-through.
+			</p>
+		</div>
+
+		<ul class="grid">
+			{
+				projects.map((project, i) => (
+					<li
+						class={project.featured ? 'card project is-featured' : 'card project'}
+						data-reveal
+						style={`--reveal-delay: ${i * 0.09}s`}
+					>
+						<div class="project-head">
+							<p class="kind">{project.kind}</p>
+							<h3>{project.name}</h3>
+						</div>
+
+						<p class="summary">{project.summary}</p>
+
+						<ul class="highlights">
+							{project.highlights.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+
+						<ul class="stack">
+							{project.stack.map((tech) => (
+								<li>{tech}</li>
+							))}
+						</ul>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.projects {
+		border-top: 1px solid var(--border);
+	}
+
+	.head {
+		margin-bottom: clamp(2.5rem, 6vh, 3.5rem);
+	}
+
+	.grid {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.1rem;
+	}
+
+	.project {
+		display: flex;
+		flex-direction: column;
+		padding: clamp(1.5rem, 3vw, 2rem);
+		overflow: hidden;
+	}
+
+	.project::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background: radial-gradient(
+			ellipse 70% 60% at 50% 0%,
+			rgba(249, 115, 22, 0.12),
+			transparent 70%
+		);
+		opacity: 0;
+		transition: opacity 0.4s var(--ease);
+	}
+
+	.project:hover::after {
+		opacity: 1;
+	}
+
+	.is-featured {
+		grid-column: 1 / -1;
+	}
+
+	.is-featured::after {
+		background: radial-gradient(
+			ellipse 55% 90% at 12% 0%,
+			rgba(249, 115, 22, 0.16),
+			transparent 62%
+		);
+	}
+
+	.project-head {
+		margin-bottom: 0.9rem;
+	}
+
+	.kind {
+		margin: 0 0 0.4rem;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.project h3 {
+		margin: 0;
+		font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	.is-featured h3 {
+		font-size: clamp(1.4rem, 3vw, 2rem);
+	}
+
+	.summary {
+		margin: 0;
+		max-width: 44rem;
+		font-size: 0.93rem;
+		line-height: 1.65;
+		color: var(--text-soft);
+		text-wrap: pretty;
+	}
+
+	.highlights {
+		margin: 1.1rem 0 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.is-featured .highlights {
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 0.55rem 1.5rem;
+	}
+
+	.highlights li {
+		position: relative;
+		padding-left: 1.35rem;
+		font-size: 0.87rem;
+		line-height: 1.55;
+		color: var(--text-dim);
+	}
+
+	.highlights li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.5em;
+		width: 7px;
+		height: 7px;
+		border-radius: 2px;
+		background: linear-gradient(140deg, var(--warm), var(--cool));
+		opacity: 0.75;
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: auto 0 0;
+		padding: 1.5rem 0 0;
+		list-style: none;
+	}
+
+	.stack li {
+		padding: 0.32rem 0.7rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.75rem;
+		letter-spacing: 0.03em;
+		color: var(--text-dim);
+		background: rgba(255, 255, 255, 0.02);
+	}
+
+	@media (max-width: 760px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

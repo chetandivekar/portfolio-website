@@ -1,0 +1,154 @@
+:root {
+	color-scheme: dark;
+
+	--bg: #060607;
+	--surface: #0d0d10;
+	--surface-2: #141418;
+	--border: rgba(255, 255, 255, 0.09);
+	--border-strong: rgba(255, 255, 255, 0.16);
+
+	--text: #f5f5f4;
+	--text-soft: rgba(245, 245, 244, 0.72);
+	--text-dim: rgba(245, 245, 244, 0.5);
+
+	--warm: #f97316;
+	--cool: #22d3ee;
+
+	--radius: 20px;
+	--radius-sm: 14px;
+	--container: 68rem;
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	width: 100%;
+	min-height: 100%;
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	overflow-x: hidden;
+}
+
+/* ---- shared section scaffolding ---- */
+
+.section {
+	position: relative;
+	padding: clamp(4.5rem, 11vh, 8rem) 1.5rem;
+	/* keeps section headings clear of the fixed header when jumping to an anchor */
+	scroll-margin-top: 6rem;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--container);
+	margin-inline: auto;
+}
+
+.section-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0 0 1.1rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+}
+
+.section-label::before {
+	content: '';
+	width: 26px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--warm), var(--cool));
+}
+
+.section-title {
+	margin: 0 0 1rem;
+	font-size: clamp(1.9rem, 4.2vw, 3rem);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+.section-intro {
+	margin: 0;
+	max-width: 42rem;
+	font-size: clamp(1rem, 1.4vw, 1.1rem);
+	line-height: 1.7;
+	color: var(--text-soft);
+	text-wrap: pretty;
+}
+
+.accent-text {
+	background: linear-gradient(100deg, var(--warm), var(--cool));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.card {
+	position: relative;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: linear-gradient(180deg, var(--surface-2), var(--surface));
+	transition:
+		border-color 0.3s var(--ease),
+		transform 0.3s var(--ease);
+}
+
+.card:hover {
+	border-color: var(--border-strong);
+	transform: translateY(-3px);
+}
+
+/* ---- scroll reveal (only armed once JS confirms it can un-hide) ---- */
+
+.js [data-reveal] {
+	opacity: 0;
+	transform: translateY(26px);
+	transition:
+		opacity 0.75s var(--ease),
+		transform 0.75s var(--ease);
+	transition-delay: var(--reveal-delay, 0s);
+}
+
+.js [data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.js [data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.card:hover {
+		transform: none;
+	}
+}
